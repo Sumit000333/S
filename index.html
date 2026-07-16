@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sapna Di ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Caveat:wght@500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0908;
+    --bg-alt:#161110;
+    --bg-card:#1c1613;
+    --rose-gold:#c98a6f;
+    --rose-gold-light:#e3b299;
+    --blush:#f1d9cd;
+    --text:#f4ece5;
+    --text-dim:#a89386;
+    --hairline:rgba(201,138,111,0.25);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Montserrat',sans-serif;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* subtle grain / vignette so black doesn't feel flat */
+  body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:1;
+    background:
+      radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.55) 100%);
+  }
+
+  .display{font-family:'Cormorant Garamond', serif;}
+  .hand{font-family:'Caveat', cursive;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    text-align:center;
+    padding:0 24px;
+  }
+
+  .hero-eyebrow{
+    font-size:12px;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    color:var(--text-dim);
+    margin-bottom:22px;
+    opacity:0;
+    animation:fadeUp 1s ease forwards 0.2s;
+  }
+
+  .hero-name{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:500;
+    font-style:italic;
+    font-size:clamp(3.5rem, 12vw, 8rem);
+    color:var(--blush);
+    line-height:1;
+    letter-spacing:0.02em;
+  }
+
+  .hero-name span{
+    display:inline-block;
+    opacity:0;
+    filter:blur(6px);
+    transform:translateY(14px);
+    animation:letterIn 0.9s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+
+  @keyframes letterIn{
+    to{opacity:1; filter:blur(0); transform:translateY(0);}
+  }
+
+  .hero-date{
+    margin-top:26px;
+    font-size:14px;
+    letter-spacing:0.25em;
+    text-transform:uppercase;
+    color:var(--rose-gold-light);
+    opacity:0;
+    animation:fadeUp 1s ease forwards 1.6s;
+  }
+
+  .hero-line{
+    width:1px;
+    height:60px;
+    background:linear-gradient(var(--rose-gold), transparent);
+    margin:36px 0 0;
+    opacity:0;
+    animation:fadeUp 1s ease forwards 2s;
+  }
+
+  .scroll-hint{
+    position:absolute;
+    bottom:38px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:11px;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--text-dim);
+    opacity:0;
+    animation:fadeUp 1s ease forwards 2.3s, bob 2.4s ease-in-out infinite 3s;
+  }
+
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(14px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  @keyframes bob{
+    0%,100%{transform:translate(-50%,0);}
+    50%{transform:translate(-50%,8px);}
+  }
+
+  /* ---------- FLOWER SECTION ---------- */
+  .flower-section{
+    position:relative;
+    height:280vh;
+  }
+
+  .flower-sticky{
+    position:sticky;
+    top:0;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+
+  .flower-caption{
+    position:absolute;
+    top:12%;
+    text-align:center;
+    padding:0 24px;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:clamp(1.1rem, 3vw, 1.6rem);
+    color:var(--text-dim);
+    max-width:520px;
+    opacity:0.85;
+  }
+
+  .flower-svg{
+    width:min(78vw, 420px);
+    height:auto;
+  }
+
+  /* ---------- LETTER SECTION ---------- */
+  .letter-section{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:120px 20px;
+    position:relative;
+  }
+
+  .letter-card{
+    max-width:680px;
+    width:100%;
+    background:linear-gradient(180deg, var(--bg-card), #14100e);
+    border:1px solid var(--hairline);
+    border-radius:6px;
+    padding:clamp(28px, 6vw, 64px);
+    position:relative;
+    box-shadow:0 40px 90px -30px rgba(0,0,0,0.7);
+  }
+
+  .letter-card::before{
+    content:'';
+    position:absolute;
+    top:18px; left:18px; right:18px; bottom:18px;
+    border:1px solid rgba(201,138,111,0.12);
+    border-radius:3px;
+    pointer-events:none;
+  }
+
+  .letter-heading{
+    font-family:'Cormorant Garamond', serif;
+    font-size:14px;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--rose-gold);
+    margin-bottom:28px;
+    text-align:center;
+  }
+
+  .letter-body{
+    font-family:'Caveat', cursive;
+    font-size:clamp(1.3rem, 2.4vw, 1.6rem);
+    line-height:1.65;
+    color:var(--blush);
+    white-space:pre-wrap;
+  }
+
+  .cursor{
+    display:inline-block;
+    width:2px;
+    background:var(--rose-gold-light);
+    margin-left:2px;
+    animation:blink 0.9s step-start infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+
+  /* ---------- GALLERY ---------- */
+  .gallery-section{
+    padding:100px 20px 140px;
+  }
+
+  .gallery-heading{
+    text-align:center;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:clamp(1.8rem, 4vw, 2.6rem);
+    color:var(--blush);
+    margin-bottom:90px;
+  }
+
+  .gallery-heading::after{
+    content:'';
+    display:block;
+    width:48px;
+    height:1px;
+    background:var(--rose-gold);
+    margin:18px auto 0;
+  }
+
+  .photo-block{
+    max-width:520px;
+    margin:0 auto 130px;
+    text-align:center;
+    opacity:0;
+    transform:translateY(50px);
+    transition:opacity 1s cubic-bezier(.2,.8,.2,1), transform 1s cubic-bezier(.2,.8,.2,1);
+  }
+
+  .photo-block.in-view{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  .photo-block:nth-child(even) .photo-frame{
+    transform:rotate(-1.2deg);
+  }
+  .photo-block:nth-child(odd) .photo-frame{
+    transform:rotate(1deg);
+  }
+
+  .photo-frame{
+    position:relative;
+    border:1px solid var(--hairline);
+    padding:10px;
+    background:var(--bg-card);
+    box-shadow:0 30px 60px -25px rgba(0,0,0,0.65);
+  }
+
+  .photo-frame img{
+    display:block;
+    width:100%;
+    height:420px;
+    object-fit:cover;
+    filter:grayscale(15%) contrast(1.03);
+  }
+
+  .photo-placeholder{
+    display:none;
+    width:100%;
+    height:420px;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg, #241a16, #120d0b);
+    color:var(--text-dim);
+    font-family:'Montserrat',sans-serif;
+    font-size:13px;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    text-align:center;
+    padding:20px;
+  }
+
+  .photo-caption{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:clamp(1.05rem, 2.2vw, 1.3rem);
+    color:var(--text-dim);
+    margin-top:26px;
+    line-height:1.5;
+  }
+
+  .photo-number{
+    display:block;
+    font-family:'Montserrat',sans-serif;
+    font-size:11px;
+    letter-spacing:0.3em;
+    color:var(--rose-gold);
+    margin-bottom:10px;
+  }
+
+  /* ---------- CLOSING ---------- */
+  .closing-section{
+    min-height:90vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:100px 24px 140px;
+  }
+
+  .closing-flower{
+    width:120px;
+    margin-bottom:36px;
+    opacity:0.9;
+  }
+
+  .closing-title{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(2.2rem, 6vw, 4rem);
+    color:var(--blush);
+    line-height:1.2;
+  }
+
+  .closing-sub{
+    margin-top:22px;
+    font-size:13px;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--text-dim);
+  }
+
+  .closing-date{
+    margin-top:40px;
+    font-family:'Caveat', cursive;
+    font-size:1.6rem;
+    color:var(--rose-gold-light);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+</style>
+</head>
+<body>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero">
+    <div class="hero-eyebrow">a letter for</div>
+    <h1 class="hero-name" id="heroName"></h1>
+    <div class="hero-date">17th July</div>
+    <div class="hero-line"></div>
+    <div class="scroll-hint">scroll down</div>
+  </section>
+
+  <!-- ===================== FLOWER (scroll-blooms) ===================== -->
+  <section class="flower-section" id="flowerSection">
+    <div class="flower-sticky">
+      <div class="flower-caption">it started small — like most things worth growing did.</div>
+
+      <svg class="flower-svg" id="flowerSvg" viewBox="0 0 400 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="petalGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e3b299"/>
+            <stop offset="100%" stop-color="#c98a6f"/>
+          </linearGradient>
+          <linearGradient id="stemGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#8a6a56"/>
+            <stop offset="100%" stop-color="#4a3a30"/>
+          </linearGradient>
+        </defs>
+
+        <!-- stem -->
+        <path id="stem" d="M200,330 C196,380 204,430 200,490" stroke="url(#stemGrad)" stroke-width="3" stroke-linecap="round"
+              stroke-dasharray="220" stroke-dashoffset="220"/>
+
+        <!-- leaves -->
+        <path id="leafL" class="leaf" d="M199,400 C160,395 135,415 122,445 C160,450 190,435 199,400 Z" fill="var(--bg-card)" stroke="url(#stemGrad)" stroke-width="2" opacity="0"/>
+        <path id="leafR" class="leaf" d="M201,430 C240,425 265,445 278,475 C240,480 210,465 201,430 Z" fill="var(--bg-card)" stroke="url(#stemGrad)" stroke-width="2" opacity="0"/>
+
+        <!-- 6 petals, each rotated around center (200,330) -->
+        <g class="petal" id="p0" transform="rotate(0 200 330)" opacity="0">
+          <path d="M200,330 C172,292 172,232 200,204 C228,232 228,292 200,330 Z" fill="url(#petalGrad)" stroke="#8a5a45" stroke-width="1"/>
+        </g>
+        <g class="petal" id="p1" transform="rotate(60 200 330)" opacity="0">
+          <path d="M200,330 C172,292 172,232 200,204 C228,232 228,292 200,330 Z" fill="url(#petalGrad)" stroke="#8a5a45" stroke-width="1"/>
+        </g>
+        <g class="petal" id="p2" transform="rotate(120 200 330)" opacity="0">
+          <path d="M200,330 C172,292 172,232 200,204 C228,232 228,292 200,330 Z" fill="url(#petalGrad)" stroke="#8a5a45" stroke-width="1"/>
+        </g>
+        <g class="petal" id="p3" transform="rotate(180 200 330)" opacity="0">
+          <path d="M200,330 C172,292 172,232 200,204 C228,232 228,292 200,330 Z" fill="url(#petalGrad)" stroke="#8a5a45" stroke-width="1"/>
+        </g>
+        <g class="petal" id="p4" transform="rotate(240 200 330)" opacity="0">
+          <path d="M200,330 C172,292 172,232 200,204 C228,232 228,292 200,330 Z" fill="url(#petalGrad)" stroke="#8a5a45" stroke-width="1"/>
+        </g>
+        <g class="petal" id="p5" transform="rotate(300 200 330)" opacity="0">
+          <path d="M200,330 C172,292 172,232 200,204 C228,232 228,292 200,330 Z" fill="url(#petalGrad)" stroke="#8a5a45" stroke-width="1"/>
+        </g>
+
+        <!-- center -->
+        <circle id="center" cx="200" cy="330" r="13" fill="#e3b299" opacity="0"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ===================== LETTER ===================== -->
+  <section class="letter-section" id="letterSection">
+    <div class="letter-card">
+      <div class="letter-heading">for my sister, Sapna</div>
+      <div class="letter-body" id="letterBody"><span id="letterText"></span><span class="cursor" id="cursor">&nbsp;</span></div>
+    </div>
+  </section>
+
+  <!-- ===================== GALLERY ===================== -->
+  <section class="gallery-section">
+    <h2 class="gallery-heading">a few frames from all of it</h2>
+
+    <!-- PHOTO 1 -->
+    <div class="photo-block">
+      <div class="photo-frame">
+        <!-- replace src below with your image filename, e.g. photos/photo1.jpg -->
+        <img src="photo1.jpg" alt="Photo 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="photo-placeholder">add photo 1<br>photos/photo1.jpg</div>
+      </div>
+      <p class="photo-caption"><span class="photo-number">01</span></p>
+    </div>
+
+    <!-- PHOTO 2 -->
+    <div class="photo-block">
+      <div class="photo-frame">
+        <img src="photo2.jpg" alt="Photo 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="photo-placeholder">add photo 2<br>photos/photo2.jpg</div>
+      </div>
+      <p class="photo-caption"><span class="photo-number">02</span></p>
+    </div>
+
+    <!-- PHOTO 3 -->
+    <div class="photo-block">
+      <div class="photo-frame">
+        <img src="photo3.jpg" alt="Photo 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="photo-placeholder">add photo 3<br>photos/photo3.jpg</div>
+      </div>
+      <p class="photo-caption"><span class="photo-number">03</span></p>
+    </div>
+
+    <!-- PHOTO 4 -->
+    <div class="photo-block">
+      <div class="photo-frame">
+        <img src="photo4.jpg" alt="Photo 4" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="photo-placeholder">add photo 4<br>photos/photo4.jpg</div>
+      </div>
+      <p class="photo-caption"><span class="photo-number">04</span></p>
+    </div>
+
+    <!-- PHOTO 5 -->
+    <div class="photo-block">
+      <div class="photo-frame">
+        <img src="photo5.jpg" alt="Photo 5" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="photo-placeholder">add photo 5<br>photos/photo5.jpg</div>
+      </div>
+      <p class="photo-caption"><span class="photo-number">05</span></p>
+    </div>
+
+    <!-- PHOTO 6 -->
+    <div class="photo-block">
+      <div class="photo-frame">
+        <img src="photo6.jpg" alt="Photo 6" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="photo-placeholder">add photo 6<br>photos/photo6.jpg</div>
+      </div>
+      <p class="photo-caption"><span class="photo-number">06</span>Miles apart now, but some part of me still walks half a step behind you.</p>
+    </div>
+  </section>
+
+  <!-- ===================== CLOSING ===================== -->
+  <section class="closing-section">
+    <svg class="closing-flower" viewBox="0 0 400 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g transform="rotate(0 200 330)"><path d="M200,330 C172,292 172,232 200,204 C228,232 228,292 200,330 Z" fill="url(#petalGrad)"/></g>
+      <g transform="rotate(60 200 330)"><path d="M200,330 C172,292 172,232 200,204 C228,232 228,292 200,330 Z" fill="url(#petalGrad)"/></g>
+      <g transform="rotate(120 200 330)"><path d="M200,330 C172,292 172,232 200,204 C228,232 228,292 200,330 Z" fill="url(#petalGrad)"/></g>
+      <g transform="rotate(180 200 330)"><path d="M200,330 C172,292 172,232 200,204 C228,232 228,292 200,330 Z" fill="url(#petalGrad)"/></g>
+      <g transform="rotate(240 200 330)"><path d="M200,330 C172,292 172,232 200,204 C228,232 228,292 200,330 Z" fill="url(#petalGrad)"/></g>
+      <g transform="rotate(300 200 330)"><path d="M200,330 C172,292 172,232 200,204 C228,232 228,292 200,330 Z" fill="url(#petalGrad)"/></g>
+      <circle cx="200" cy="330" r="13" fill="#e3b299"/>
+    </svg>
+    <h2 class="closing-title">Happy Birthday,<br>Sapna Di</h2>
+    <div class="closing-sub">from the brother who still thinks of you every day</div>
+    <div class="closing-date">17 . 07</div>
+  </section>
+
+<script>
+  // ---------- HERO: letter-by-letter name reveal ----------
+  const name = "Sapna Di";
+  const heroName = document.getElementById('heroName');
+  [...name].forEach((ch, i) => {
+    const span = document.createElement('span');
+    span.textContent = ch;
+    span.style.animationDelay = (0.5 + i * 0.09) + 's';
+    heroName.appendChild(span);
+  });
+
+  // ---------- FLOWER: scroll-driven bloom ----------
+  const flowerSection = document.getElementById('flowerSection');
+  const stem = document.getElementById('stem');
+  const leafL = document.getElementById('leafL');
+  const leafR = document.getElementById('leafR');
+  const petals = [0,1,2,3,4,5].map(i => document.getElementById('p'+i));
+  const center = document.getElementById('center');
+
+  function clamp01(v){ return Math.max(0, Math.min(1, v)); }
+  function mapRange(v, a, b){ return clamp01((v - a) / (b - a)); }
+
+  function updateFlower(progress){
+    // stem draws first (0 -> 0.28)
+    const stemP = mapRange(progress, 0, 0.28);
+    stem.style.strokeDashoffset = 220 - (220 * stemP);
+
+    // leaves unfurl (0.15 -> 0.35)
+    const leafP = mapRange(progress, 0.15, 0.35);
+    leafL.style.opacity = leafP;
+    leafR.style.opacity = leafP;
+    leafL.style.transform = `scale(${0.6 + 0.4*leafP})`;
+    leafR.style.transform = `scale(${0.6 + 0.4*leafP})`;
+    leafL.style.transformOrigin = '199px 400px';
+    leafR.style.transformOrigin = '201px 430px';
+
+    // petals bloom one by one (0.3 -> 0.9)
+    petals.forEach((p, i) => {
+      const start = 0.32 + i * 0.09;
+      const end = start + 0.16;
+      const pp = mapRange(progress, start, end);
+      p.style.opacity = pp;
+      const scale = 0.4 + 0.6 * pp;
+      p.querySelector('path').style.transform = `scale(${scale})`;
+      p.querySelector('path').style.transformOrigin = '200px 330px';
+    });
+
+    // center forms last (0.85 -> 1)
+    const centerP = mapRange(progress, 0.85, 1);
+    center.style.opacity = centerP;
+    center.style.r = 6 + 7 * centerP;
+  }
+
+  function onScroll(){
+    const rect = flowerSection.getBoundingClientRect();
+    const total = flowerSection.offsetHeight - window.innerHeight;
+    const scrolled = -rect.top;
+    const progress = clamp01(scrolled / total);
+    updateFlower(progress);
+  }
+
+  window.addEventListener('scroll', () => requestAnimationFrame(onScroll), {passive:true});
+  onScroll();
+
+  // ---------- LETTER: self-typing effect ----------
+  const letterLines = [
+    "Sapna didi,",
+    "",
+    "I don't really know how to start this without sounding like a greeting card, so let me just start with the truth: you burned me with a hot knife when I was nine months old. That's not a metaphor. That's just how you welcomed your baby brother into the world — a scar before I could even walk. Knowing us, it was probably an accident. Knowing us, you'll deny it was.",
+    "",
+    "That's kind of been our whole story, hasn't it? You never did anything the soft way. You taught me how to cook, how to behave in front of guests, how to survive that kitchen — and somewhere between all that teaching, we also fought like it was a full-time job. We annoyed each other on purpose. Walked to school together, walked back already planning round two.",
+    "",
+    "And chess. God, the chess. You never won a single game against me, not once — and every single time, the board paid for it. I've never seen someone accept defeat so gracefully by smashing sixteen pieces across the floor. I used to laugh so hard I'd forget I even won.",
+    "",
+    "But you know what I remember more than any of that? Family functions — standing in some corner, roasting every uncle and aunty in the room without moving our lips, trying not to laugh in front of Papa. still missing that days?? probably YES!!",
+    "",
+    "And when things actually got hard — an argument, a bad day, something breaking inside me I couldn't explain — you were just there. No drama, no big speech. You just showed up. Every single time.",
+    "",
+    "I don't say this enough, maybe because we never said things like this out loud — we just annoyed each other into knowing it. So let me say it now: you made my school life easier. You made me better at being a person, quietly, in a hundred small ways I probably still don't fully see.",
+    "",
+    "Now you're not here. You're in that hostel, living your own life, and some days I forget how loud this house used to be with you in it. There's a very specific kind of empty a house learns to have when a sister moves out of it — not sad exactly, just quieter than it should be. I miss you in the smallest, most random moments — cooking something and not tasting it right, seeing a chessboard, every random place of the room.",
+    "",
+    "You probably don't know half of what I'm building right now, what I'm trying to become. I don't call as much as I should. I don't say it out loud. But I think of you every single day, didi. Every day.",
+    "",
+    "Happy birthday. I hope this year gives you everything you trying to get.",
+    "",
+    "Always,",
+    "Your brother"
+  ];
+  const fullText = letterLines.join("\n");
+
+  const letterTextEl = document.getElementById('letterText');
+  const letterSection = document.getElementById('letterSection');
+  let typingStarted = false;
+
+  function typeLetter(){
+    if (typingStarted) return;
+    typingStarted = true;
+    let i = 0;
+    function step(){
+      if (i <= fullText.length){
+        letterTextEl.textContent = fullText.slice(0, i);
+        i++;
+        const ch = fullText[i-1];
+        let delay = 28 + Math.random() * 35;
+        if (ch === ',' || ch === '—') delay += 120;
+        if (ch === '.') delay += 220;
+        if (ch === '\n') delay += 180;
+        setTimeout(step, delay);
+      } else {
+        document.getElementById('cursor').style.animationDuration = '0.9s';
+      }
+    }
+    step();
+  }
+
+  const letterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) typeLetter();
+    });
+  }, {threshold: 0.3});
+  letterObserver.observe(letterSection);
+
+  // reduced motion: skip typing animation, show full letter immediately
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    letterTextEl.textContent = fullText;
+    typingStarted = true;
+  }
+
+  // ---------- GALLERY: reveal on scroll ----------
+  const photoBlocks = document.querySelectorAll('.photo-block');
+  const galleryObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        entry.target.classList.add('in-view');
+      }
+    });
+  }, {threshold: 0.2});
+  photoBlocks.forEach(block => galleryObserver.observe(block));
+</script>
+
+</body>
+</html>
